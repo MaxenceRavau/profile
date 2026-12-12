@@ -46,6 +46,8 @@ Alternative si on veut une vraie app mobile native : Expo / React Native. À gar
 
 ## 3. Feuille de route
 
+> **Mise à jour : la détection des sauts devient la priorité.** L'app montre v0 et l'algorithme sont dans `watch/` et `detection/`. Tout est expliqué dans [DETECTION.md](DETECTION.md). Les phases web ci-dessous restent valables en parallèle : l'app web lira les champs `jump_*` écrits par notre app montre au lieu de ceux de Surfr.
+
 ### Phase 0 : mise en place (1 soirée, à deux)
 - Créer un repo dédié (ex. `kite-jump-tracker`), s'ajouter mutuellement comme collaborateurs.
 - Protéger `main` : PR obligatoire, 1 review approuvée, CI verte.
@@ -69,7 +71,7 @@ Alternative si on veut une vraie app mobile native : Expo / React Native. À gar
 - Chacun colle sa clé Personal API (chiffrée, côté serveur) → import automatique des nouvelles sessions de kite.
 - Si on veut ouvrir l'app à d'autres : demande au Garmin Connect Developer Program pour l'OAuth.
 
-### Phase 4 : notre propre détection de sauts (le gros morceau)
+### Phase 4 : notre propre détection de sauts (démarrée, voir DETECTION.md)
 - Écrire **notre propre data field Connect IQ** (langage Monkey C) qui détecte les sauts avec l'accéléromètre (jusqu'à 25 Hz) et le baromètre de la montre, et les écrit dans le FIT.
 - Calibrer notre algo en le comparant aux sauts Surfr sur les mêmes sessions (on a déjà 774 sauts de référence).
 - Résultat : plus aucune dépendance à Surfr.
